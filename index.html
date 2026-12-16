@@ -1,26 +1,59 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login Page</title>
-  <link rel="stylesheet" href="style.css">
+  <title>LoginPage — Animated Glassmorphism Login</title>
+  <meta name="description" content="A beautiful animated login page with floating bubbles, glassmorphism and 3 built-in themes. Pure HTML, CSS and JavaScript — zero dependencies." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LoginPage — Animated Glassmorphism Login" />
+  <meta property="og:description" content="Floating bubbles, glassmorphism, 3 built-in themes. Pure HTML/CSS/JS, zero dependencies." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/ParsaEynali/LoginPage/main/preview/preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%239333ea'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>  
- <script type="module" src="script.js"></script>
- <div class="container">
-    <h2>Login !</h2>
-    <form action="/login" method="POST">
-      <div class="input-group">
-        <label>Username</label>
-        <input type="text" name="username" required placeholder="User name you logged with" />
-      </div><div class="input-group">
-    <label>Password</label>
-    <input type="password" name="password" required />
+<body data-theme="purple">
+  <script type="module" src="script.js"></script>
+
+  <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+    <button class="theme-dot" data-theme-option="purple" role="radio" aria-checked="true" title="Purple theme" aria-label="Purple theme"></button>
+    <button class="theme-dot" data-theme-option="ocean" role="radio" aria-checked="false" title="Ocean theme" aria-label="Ocean theme"></button>
+    <button class="theme-dot" data-theme-option="sunset" role="radio" aria-checked="false" title="Sunset theme" aria-label="Sunset theme"></button>
   </div>
 
-  <button type="submit">Login to Parsa's website</button>
-</form>
+  <div class="container">
+    <h2>Login !</h2>
+    <form id="login-form" novalidate>
+      <div class="input-group">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <input type="text" id="username" name="username" required autocomplete="username" placeholder="Your username" />
+        </div>
+        <p class="hint" id="username-hint"></p>
+      </div>
 
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••" />
+          <button type="button" class="toggle-password" aria-label="Show password" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <p class="hint" id="password-hint"></p>
+      </div>
+
+      <button type="submit" id="login-btn"><span class="btn-label">Login</span></button>
+    </form>
+
+    <p class="credit">Made with 💜 by <a href="https://github.com/ParsaEynali" target="_blank" rel="noopener">@ParsaEynali</a></p>
   </div>
 </body>
 </html>
